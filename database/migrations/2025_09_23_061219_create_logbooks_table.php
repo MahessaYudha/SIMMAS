@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('logbooks', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('siswa_id')->constrained('siswas')->onDelete('cascade');
+            $table->foreignId('magang_id')->constrained('magangs')->onDelete('cascade');
+            $table->date('tanggal');
+            $table->text('deskripsi');
+            $table->string('dokumentasi')->nullable(); // simpan path foto/file
+            $table->string('kegiatan'); // ✅ tambah ini
+            $table->string('kendala')->nullable(); // ✅ tambah ini
+            $table->enum('status', ['menunggu', 'disetujui', 'ditolak'])->default('menunggu');
+            $table->text('catatan_guru')->nullable();
+            $table->text('catatan_dudi')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('logbook');
+    }
+};
